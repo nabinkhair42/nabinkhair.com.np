@@ -1,7 +1,12 @@
 import type { SVGProps } from "react";
 
 const ShadcnUiIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <g>
       <g clipPath="url(#clip0_790_3387)">
         <path
@@ -22,7 +27,12 @@ const ShadcnUiIcon = (props: SVGProps<SVGSVGElement>) => (
     </g>
     <defs>
       <clipPath>
-        <rect width="100" height="100" fill="white" transform="translate(0 -0.000976562)" />
+        <rect
+          width="100"
+          height="100"
+          fill="white"
+          transform="translate(0 -0.000976562)"
+        />
       </clipPath>
     </defs>
   </svg>

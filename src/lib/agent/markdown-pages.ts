@@ -59,21 +59,22 @@ function getHomeMarkdown(): string {
   const education = DeveloperDetails.education
     .map(
       (edu) =>
-        `### ${edu.institution}\n\n${edu.degree} · ${edu.startDate} – ${edu.endDate} · ${edu.location}`
+        `### ${edu.institution}\n\n${edu.degree} · ${edu.startDate} – ${edu.endDate} · ${edu.location}`,
     )
     .join("\n\n");
 
   const stack = TechStacksList.map((item) => `- ${item.name}`).join("\n");
 
   const templates = TEMPLATES.map(
-    (template) => `### [${template.name}](${template.link})\n\n${template.description}`
+    (template) =>
+      `### [${template.name}](${template.link})\n\n${template.description}`,
   ).join("\n\n");
 
   const posts = getAllBlogPosts()
     .slice(0, 8)
     .map(
       (post) =>
-        `- [${post.frontmatter.title}](${base}/blog/${post.slug}) (${post.frontmatter.date}) — ${post.frontmatter.description}`
+        `- [${post.frontmatter.title}](${base}/blog/${post.slug}) (${post.frontmatter.date}) — ${post.frontmatter.description}`,
     )
     .join("\n");
 
@@ -126,7 +127,7 @@ function getBlogIndexMarkdown(): string {
   const posts = getAllBlogPosts()
     .map(
       (post) =>
-        `### [${post.frontmatter.title}](${base}/blog/${post.slug})\n\n${post.frontmatter.date} · ${post.readingTime}\n\n${post.frontmatter.description}`
+        `### [${post.frontmatter.title}](${base}/blog/${post.slug})\n\n${post.frontmatter.date} · ${post.readingTime}\n\n${post.frontmatter.description}`,
     )
     .join("\n\n");
 
@@ -149,7 +150,9 @@ function getBlogPostMarkdown(slug: string): string | null {
   if (!post || post.frontmatter.published === false) return null;
 
   const base = siteUrl();
-  const tags = post.frontmatter.tags?.length ? `\n\nTags: ${post.frontmatter.tags.join(", ")}` : "";
+  const tags = post.frontmatter.tags?.length
+    ? `\n\nTags: ${post.frontmatter.tags.join(", ")}`
+    : "";
 
   return `# ${post.frontmatter.title}
 
@@ -168,7 +171,8 @@ ${post.content}
 function getBookmarksMarkdown(): string {
   const base = siteUrl();
   const items = BOOKMARKS.map(
-    (bookmark) => `- [${bookmark.title}](${bookmark.url}) (${bookmark.category})`
+    (bookmark) =>
+      `- [${bookmark.title}](${bookmark.url}) (${bookmark.category})`,
   ).join("\n");
 
   return `# Bookmarks | ${DeveloperDetails.name}

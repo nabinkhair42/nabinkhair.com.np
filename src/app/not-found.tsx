@@ -27,15 +27,19 @@ export default function NotFound() {
             This page took a different route
           </h1>
           <p className="text-base leading-relaxed text-muted-foreground">
-            The link you followed is no longer available. Try the sitemap, llms.txt, or the links
-            below.
+            The link you followed is no longer available. Try the sitemap,
+            llms.txt, or the links below.
           </p>
         </header>
       </ShellWrapper>
 
       <ShellWrapper>
         <div className="flex flex-wrap items-center gap-2 p-2">
-          <Button size="sm" nativeButton={false} render={<Link href="/">Return home</Link>} />
+          <Button
+            size="sm"
+            nativeButton={false}
+            render={<Link href="/">Return home</Link>}
+          />
           <Button
             size="sm"
             variant="outline"

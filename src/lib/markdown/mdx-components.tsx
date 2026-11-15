@@ -33,14 +33,22 @@ function getHeadingId(children: React.ReactNode) {
   return id || undefined;
 }
 
-function HeadingAnchor({ id, children }: { id?: string; children: React.ReactNode }) {
+function HeadingAnchor({
+  id,
+  children,
+}: {
+  id?: string;
+  children: React.ReactNode;
+}) {
   if (!id) {
     return children;
   }
 
   return (
     <a className="group no-underline" href={`#${id}`}>
-      <span className="underline-offset-4 group-hover:underline">{children}</span>
+      <span className="underline-offset-4 group-hover:underline">
+        {children}
+      </span>
       <span
         aria-hidden="true"
         className="ml-2 text-muted-foreground opacity-0 group-hover:opacity-100"
@@ -117,7 +125,7 @@ const baseMDXComponents = {
         data-not-typeset
         className={cn(
           "no-scrollbar min-w-0 overflow-x-auto overflow-y-auto overscroll-x-contain overscroll-y-auto px-4 py-3.5 outline-none has-data-highlighted-line:px-0 has-data-line-numbers:px-0",
-          className
+          className,
         )}
         {...props}
       >
@@ -125,7 +133,11 @@ const baseMDXComponents = {
       </pre>
     );
   },
-  figcaption: ({ className, children, ...props }: React.ComponentProps<"figcaption">) => {
+  figcaption: ({
+    className,
+    children,
+    ...props
+  }: React.ComponentProps<"figcaption">) => {
     const iconExtension =
       "data-language" in props && typeof props["data-language"] === "string"
         ? getIconForLanguageExtension(props["data-language"])
@@ -135,7 +147,7 @@ const baseMDXComponents = {
       <figcaption
         className={cn(
           "flex items-center gap-2 text-code-foreground [&_svg]:size-4 [&_svg]:text-code-foreground [&_svg]:opacity-70",
-          className
+          className,
         )}
         {...props}
       >
@@ -162,7 +174,14 @@ const baseMDXComponents = {
       </>
     );
   },
-  Image: ({ src, className, width, height, alt, ...props }: React.ComponentProps<"img">) => (
+  Image: ({
+    src,
+    className,
+    width,
+    height,
+    alt,
+    ...props
+  }: React.ComponentProps<"img">) => (
     <Image
       {...(props as ImageProps)}
       className={cn("mt-6 rounded-md border", className)}

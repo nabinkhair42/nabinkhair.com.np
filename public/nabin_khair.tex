@@ -1,163 +1,137 @@
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[margin=0.5in, top=0.4in, bottom=0.4in]{geometry}
 \usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
 \usepackage{enumitem}
-\usepackage[pdftex]{hyperref}
-\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-\setlength{\footskip}{12pt}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{555555}
+\color{ink}
 
-\addtolength{\oddsidemargin}{-0.55in}
-\addtolength{\evensidemargin}{-0.55in}
-\addtolength{\textwidth}{1.1in}
-\addtolength{\topmargin}{-.7in}
-\addtolength{\textheight}{1.4in}
-
-\hypersetup{colorlinks=true, urlcolor=black}
-\urlstyle{same}
-\raggedbottom
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
 \raggedright
 
-\titleformat{\section}{
-  \vspace{2pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+% Section heading: bold small caps with a thin rule underneath
+\titleformat{\section}{\large\bfseries\scshape}{}{0pt}{}[\vspace{1pt}{\color{muted}\titlerule}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
-\setlist[itemize]{
-  leftmargin=*,
-  label={},
-  topsep=3pt,
-  partopsep=0pt,
-  parsep=0pt,
-  itemsep=3pt
-}
+% Lines under an entry: no bullet symbols, small gap between them
+\newenvironment{points}{\begin{itemize}[label={}, leftmargin=0pt, itemsep=2pt, topsep=2pt, parsep=0pt]}{\end{itemize}}
 
-\newcommand{\resumeItem}[2]{
-  \item\small{\textbf{#1}{: #2}}
-}
+% \job{Company}{Title}{Dates}: one line, dates right-aligned
+\newcommand{\job}[3]{\textbf{#1}, \textit{#2}\hfill{\color{muted}\textit{#3}}}
 
-\newcommand{\resumeSubheading}[4]{
-  \item
-    \begin{tabular*}{0.99\textwidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small #3} & \textit{\small #4} \\
-    \end{tabular*}
-}
+% \project{Name}{URL}{Stack}
+\newcommand{\project}[3]{\textbf{\href{#2}{#1}}\hfill{\color{muted}\small #3}}
 
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}}
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[topsep=2pt, itemsep=2pt, parsep=0pt, partopsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
-
-\newcommand{\resumeProjectListStart}{\begin{itemize}[itemsep=3pt, topsep=2pt, parsep=0pt, partopsep=0pt]}
-\newcommand{\resumeProjectListEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\gap}{\vspace{3pt}}
 
 \begin{document}
 
-%----------HEADING-----------------
+%---------- HEADER ----------
 \begin{center}
-  {\LARGE \textbf{Nabin Khair}} \\
-  \vspace{2pt}
-  {AI Full-Stack Engineer $\cdot$ LLM Systems} \\
-  \vspace{2pt}
-  \small{
-  \href{mailto:nabinkhair12@gmail.com}{nabinkhair12@gmail.com} $|$
-  \href{https://github.com/nabinkhair42}{GitHub} $|$
-  \href{https://www.linkedin.com/in/nabinkhair42/}{LinkedIn} $|$
-  \href{https://nabinkhair.com.np/}{nabinkhair.com.np}
-  }
+  {\Huge\bfseries Nabin Khair}\\[4pt]
+  {\large Full-Stack Engineer \,$\cdot$\, Dharan, Nepal (remote)}\\[3pt]
+  {\color{muted}\small
+  \href{mailto:nabinkhair12@gmail.com}{nabinkhair12@gmail.com} \,$\cdot$\,
+  \href{https://github.com/nabinkhair42}{github.com/nabinkhair42} \,$\cdot$\,
+  \href{https://www.linkedin.com/in/nabinkhair42/}{linkedin.com/in/nabinkhair42} \,$\cdot$\,
+  \href{https://nabinkhair.com.np/}{nabinkhair.com.np}}
 \end{center}
 
-%-----------SUMMARY-----------------
+%---------- SUMMARY ----------
 \section{Summary}
-\small{AI full-stack engineer who builds and ships production AI products end-to-end --- from React/Next.js interfaces to Python/FastAPI services, multi-LLM orchestration, and multi-cloud deployment. Specializes in LLM systems: autonomous agents, tool calling, and MCP, with a focus on deterministic, observable, reliable AI in production. A high-ownership builder who takes an ambiguous problem from concept to a deployed product people actually use.}
+Full-stack engineer who owns production systems end to end, from data model and API to deployment and live debugging. I build in TypeScript (NestJS, Next.js, Postgres) and Python, and ship with Docker to AWS, Cloudflare and Railway.
 
-%-----------EXPERIENCE-----------------
+%---------- EXPERIENCE ----------
 \section{Experience}
-\resumeSubHeadingListStart
 
-\resumeSubheading
-  {Mersel AI}{Remote}
-  {Forward Deployed Engineer (Full-time)}{Nov 2025 -- Present}
-  \resumeItemListStart
-    \item\small{Built and shipped Mersel's full AI platform end-to-end: a Python/FastAPI service orchestrating multi-LLM pipelines (OpenAI, Anthropic, Gemini, Perplexity), a Cloudflare edge worker, a multi-tenant CMS, a scheduled job worker, and the Next.js dashboard.}
-    \item\small{Designed autonomous, tool-calling agent workflows with structured, deterministic outputs and guardrails against hallucination.}
-    \item\small{Own deployment and operations across Cloudflare, AWS, GCP, Supabase, and Railway --- responsible for performance, reliability, and observability under real traffic.}
-  \resumeItemListEnd
+\job{\href{https://energyplusweb.com/}{Energy Plus}}{Full-Stack Engineer (Contract)}{Jul 2026 -- Present}
+\begin{points}
+  \item Architected an AI CRM for solar sales as a Turborepo: NestJS API and Next.js web, admin and dialer apps, on Railway.
+  \item Stripe billing with idempotent webhooks, and a Postgres job queue on SKIP LOCKED with dedupe keys and retries.
+  \item LLM tool calling and structured extraction for sales call QA, PDF proposals and contract signing, 200+ Vitest files.
+\end{points}
+\gap
 
-\resumeSubheading
-  {Tulio Health}{Remote}
-  {Software Engineer (Contract)}{Aug 2025 -- Dec 2025}
-  \resumeItemListStart
-    \item\small{Improved the performance of an AI healthcare product --- the dashboard and LLM prompt playground used by doctors and patients.}
-    \item\small{Built React components, integrated REST APIs, and set up authentication and authorization with Clerk.}
-  \resumeItemListEnd
+\job{\href{https://www.mersel.ai/}{Mersel AI}}{Forward Deployed Engineer (Full-time)}{Nov 2025 -- Jul 2026}
+\begin{points}
+  \item Designed and built the GEO platform as five services on one Postgres: Cloudflare edge worker, Python FastAPI LLM service, multi-tenant Payload CMS, Node job worker and Next.js dashboard.
+  \item Multi-tenant by design: tenant isolation, customer custom domains via Cloudflare SSL for SaaS, and KV edge caching.
+  \item Citation monitoring across 6 AI engines with web search tools, structured outputs and per-platform concurrency limits.
+  \item Ran 16 background jobs on 10 cron schedules, and owned production on Railway and Cloudflare with Sentry.
+  \item Built Mersel Blueprints, an AI video pipeline: Express, Prisma, Stripe subscriptions, Gemini and Veo, Go and Python.
+\end{points}
+\gap
 
-\resumeSubheading
-  {FinFox}{Remote}
-  {Frontend Developer \& UI/UX Designer (Full-time)}{May 2025 -- Aug 2025}
-  \resumeItemListStart
-    \item\small{Led frontend and UI/UX for a fintech SaaS platform and integrated APIs across its financial workflows.}
-  \resumeItemListEnd
+\job{\href{https://www.tuliohealth.com/}{Tulio Health}}{Frontend Developer (Contract)}{Aug 2025 -- Dec 2025}
+\begin{points}
+  \item Sped up an AI healthcare dashboard and prompt playground, and set up authentication with Clerk.
+\end{points}
+\gap
 
-\resumeSubheading
-  {Truly Care}{Remote}
-  {Frontend Developer (Contract)}{Jun 2025 -- Aug 2025}
-  \resumeItemListStart
-    \item\small{Refactored the frontend codebase for maintainability and built onboarding forms wired to the REST API for a smoother user flow.}
-  \resumeItemListEnd
+\job{\href{https://truly.care/}{Truly Care}}{Frontend Developer (Contract)}{Jun 2025 -- Aug 2025}
+\begin{points}
+  \item Refactored the frontend to be easier to extend, and built multi-step onboarding forms wired to the REST API.
+\end{points}
+\gap
 
-\resumeSubheading
-  {Uncle Sams Tech}{Remote}
-  {Web Developer (Part-time)}{Mar 2024 -- May 2025}
-  \resumeItemListStart
-    \item\small{Built backend services for a short-form video app and improved web performance and SEO across several products.}
-  \resumeItemListEnd
+\job{FinFox}{Frontend Developer (Contract)}{May 2025 -- Aug 2025}
+\begin{points}
+  \item Designed and built the frontend of a fintech SaaS product in Next.js, TypeScript and Tailwind.
+\end{points}
+\gap
 
-\resumeSubHeadingListEnd
+\job{Uncle Sams Tech}{Web Developer (Part-time)}{Mar 2024 -- May 2025}
+\begin{points}
+  \item Built backend services for a short-form video app and improved performance and SEO on several products.
+\end{points}
 
-%-----------PROJECTS-----------------
-\section{Projects}
-\resumeProjectListStart
+%---------- PROJECTS ----------
+\section{Featured Projects}
 
-\resumeSubItem{\href{https://git.nabinkhair.com.np/}{GitChat}}{An autonomous, chat-based GitHub agent. Uses LLM tool calls to browse repos, review PRs, and trigger CI workflows, with a confirmation step before anything destructive.}
+\project{Tallwatch}{https://tallwatch.com/}{NestJS, Postgres, pg-boss, AWS, Docker, Stripe}
+\begin{points}
+  \item Distributed uptime monitoring I built and run alone. A NestJS and Postgres backend schedules checks to probers on EC2 in 6 AWS regions, and workers open an incident only when a quorum of regions agrees.
+  \item Signed webhooks, chat alerts, Stripe billing, status pages, a 19-tool MCP server, 219 test files, Docker deploys via ECR.
+\end{points}
+\gap
 
-\resumeSubItem{\href{https://tallwatch.com/}{Tallwatch}}{A distributed uptime monitoring platform. Runs low-latency consensus checks across 6 global regions before alerting to cut false positives, with real-time dashboards and incident timelines. Node.js, PostgreSQL, Cloudflare, AWS.}
+\project{Hitch AI}{https://hitchai.chat/}{Turborepo, Next.js, Hono, Temporal, Redis}
+\begin{points}
+  \item Agent harness on your ChatGPT, Claude or Gemini login: Hono API, Temporal schedules, MCP over OAuth, Compose on EC2.
+\end{points}
+\gap
 
-\resumeSubItem{\href{https://flow.nabinkhair.com.np/}{FlowMint}}{Turns a natural-language prompt into an interactive, shareable diagram --- the LLM parses ambiguous intent into structured output, the renderer makes it shareable.}
+\project{GitChat}{https://git.nabinkhair.com.np/}{Next.js, AI SDK, Octokit, Drizzle, Docker}
+\begin{points}
+  \item Chat-first GitHub client: 100+ GitHub and Vercel actions as LLM tools, risk-tiered approvals, 9 providers, evals in CI.
+\end{points}
+\gap
 
-\resumeSubItem{\href{https://better-form.nabinkhair.com.np/}{Better Form}}{A type-safe dynamic form builder for React and Next.js, built for developer experience --- a reusable UI system with schema-driven validation.}
+\textbf{\href{https://promcp.nabinkhair.com.np/}{Pro MCP} \& \href{https://skills.nabinkhair.com.np/}{Skills}}\hfill{\color{muted}\small Next.js, MongoDB, Astro, Cloudflare}
+\begin{points}
+  \item Pro MCP is a searchable directory of MCP servers. Skills is a set of 13 installable agent skills for product engineers.
+\end{points}
 
-\resumeSubItem{\href{https://github.com/nabinkhair42}{Pro MCP \& nk-skills}}{An MCP server registry plus a library of reusable agent skills --- infrastructure for connecting tools and data sources to LLMs and extending agent workflows.}
+%---------- SKILLS ----------
+\section{Skills}
+\begin{points}
+  \item \textbf{Backend:} TypeScript, Node.js, NestJS, Express, Hono, Python, FastAPI, Go, webhooks, Stripe, Better Auth, Clerk
+  \item \textbf{Frontend:} React, Next.js, React Native, Tailwind, shadcn/ui
+  \item \textbf{Databases and processing:} PostgreSQL, Drizzle, Prisma, Redis, MongoDB, pg-boss, BullMQ, Temporal, PDF
+  \item \textbf{Infrastructure:} Docker, Docker Compose, GitHub Actions, AWS (EC2, ECR, S3, SES), Cloudflare, Railway, Turborepo
+  \item \textbf{AI and testing:} Anthropic, OpenAI, Gemini, tool calling, structured outputs, MCP, evals, Vitest, Sentry
+\end{points}
 
-\resumeProjectListEnd
-
-%-----------SKILLS-----------------
-\section{Technical Skills}
-\resumeSubHeadingListStart
-  \item\small{\textbf{Languages:} TypeScript, Python}
-  \item\small{\textbf{AI / LLM:} OpenAI, Anthropic Claude, Google Gemini, Perplexity, Vertex AI, LLM orchestration, autonomous agents, agent harness design, MCP, tool calling, prompt engineering}
-  \item\small{\textbf{Frontend:} React, Next.js, TanStack Query, Zod, Tailwind, shadcn/ui, Playwright, Better Auth}
-  \item\small{\textbf{Backend \& APIs:} Node.js, Express, FastAPI, REST APIs, PostgreSQL, Drizzle, MongoDB, Redis, Supabase}
-  \item\small{\textbf{Cloud \& DevOps:} Cloudflare (Workers, KV, R2), AWS (EC2, S3), GCP (Cloud Run, Vertex AI), Vercel, Railway, Docker, Git \& GitHub, GitHub Actions}
-\resumeSubHeadingListEnd
-
-%-----------EDUCATION-----------------
+%---------- EDUCATION ----------
 \section{Education}
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {IOE Purwanchal Campus}{Dharan, Nepal}
-    {Bachelor of Computer Engineering}{2023 -- 2027}
-\resumeSubHeadingListEnd
+\job{IOE Purwanchal Campus, Dharan}{Bachelor of Computer Engineering}{Expected 2027}
 
 \end{document}

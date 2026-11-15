@@ -15,7 +15,10 @@ describe("robots.txt agent policy", () => {
 
     for (const rule of rules) {
       assert.equal(rule.disallow, undefined);
-      assert.ok(rule.allow === "/" || (Array.isArray(rule.allow) && rule.allow.includes("/")));
+      assert.ok(
+        rule.allow === "/" ||
+          (Array.isArray(rule.allow) && rule.allow.includes("/")),
+      );
     }
 
     const agents = rules.flatMap((rule) => {
@@ -24,8 +27,16 @@ describe("robots.txt agent policy", () => {
     });
 
     assert.ok(agents.includes("*"));
-    for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
-      assert.ok(agents.includes(bot), `expected ${bot} to be explicitly allowed`);
+    for (const bot of [
+      "GPTBot",
+      "ClaudeBot",
+      "PerplexityBot",
+      "Google-Extended",
+    ]) {
+      assert.ok(
+        agents.includes(bot),
+        `expected ${bot} to be explicitly allowed`,
+      );
     }
 
     assert.ok(AI_CRAWLER_USER_AGENTS.includes("GPTBot"));

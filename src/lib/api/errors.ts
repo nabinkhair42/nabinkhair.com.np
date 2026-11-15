@@ -10,7 +10,7 @@ export function buildApiError(
   status: number,
   code: string,
   message: string,
-  hint?: string
+  hint?: string,
 ): { status: number; body: ApiErrorBody } {
   return {
     status,
@@ -24,7 +24,12 @@ export function buildApiError(
   };
 }
 
-export function apiError(status: number, code: string, message: string, hint?: string): Response {
+export function apiError(
+  status: number,
+  code: string,
+  message: string,
+  hint?: string,
+): Response {
   const { body } = buildApiError(status, code, message, hint);
 
   return Response.json(body, {
@@ -41,15 +46,18 @@ export function apiNotFound(path: string): Response {
     404,
     "not_found",
     `No API route matches ${path}.`,
-    "See /openapi.json for the published API surface, or /llms.txt for site guidance."
+    "See /openapi.json for the published API surface, or /llms.txt for site guidance.",
   );
 }
 
-export function apiMethodNotAllowed(method: string, allowed: string[]): Response {
+export function apiMethodNotAllowed(
+  method: string,
+  allowed: string[],
+): Response {
   return apiError(
     405,
     "method_not_allowed",
     `HTTP ${method} is not supported on this endpoint.`,
-    `Allowed methods: ${allowed.join(", ")}.`
+    `Allowed methods: ${allowed.join(", ")}.`,
   );
 }

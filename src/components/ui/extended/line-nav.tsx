@@ -1,7 +1,13 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { type CSSProperties, type MouseEvent, type Ref, useEffect, useRef } from "react";
+import {
+  type CSSProperties,
+  type MouseEvent,
+  type Ref,
+  useEffect,
+  useRef,
+} from "react";
 import { cn } from "@/lib/utils";
 
 export interface LineNavItem {
@@ -15,7 +21,10 @@ export interface LineNavProps {
   activeHref?: string;
   label?: string;
   scrollActiveIntoView?: boolean;
-  onItemClick?: (item: LineNavItem, event: MouseEvent<HTMLAnchorElement>) => void;
+  onItemClick?: (
+    item: LineNavItem,
+    event: MouseEvent<HTMLAnchorElement>,
+  ) => void;
 }
 
 const LINE_NAV_SPRING = {
@@ -51,14 +60,17 @@ export function LineNav({
   return (
     <nav
       aria-label={label}
-      className={cn("group/nav relative flex flex-col items-end gap-2 py-5.25", className)}
+      className={cn(
+        "group/nav relative flex flex-col items-end gap-2 py-5.25",
+        className,
+      )}
       style={{ "--line-nav-width": "24px" } as CSSProperties}
     >
       <div
         className={cn(
           "invisible pointer-events-none absolute right-full top-1/2 z-50 -mr-2 w-60 max-w-[calc(100vw-2rem)] max-h-[min(24rem,calc(100vh-8rem))] -translate-y-1/2 scale-95 overflow-y-auto rounded-xl border bg-background/95 p-1.5 opacity-0 shadow-lg backdrop-blur-xl transition-[opacity,transform,visibility] duration-150 ease-out no-scrollbar",
           "group-hover/nav:visible group-hover/nav:pointer-events-auto group-hover/nav:scale-100 group-hover/nav:opacity-100",
-          "group-focus-within/nav:visible group-focus-within/nav:pointer-events-auto group-focus-within/nav:scale-100 group-focus-within/nav:opacity-100"
+          "group-focus-within/nav:visible group-focus-within/nav:pointer-events-auto group-focus-within/nav:scale-100 group-focus-within/nav:opacity-100",
         )}
       >
         {items.map((item) => {
@@ -73,7 +85,7 @@ export function LineNav({
                 "block truncate rounded-lg px-2.5 py-2 text-sm transition-colors duration-150 ease-out",
                 active
                   ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
               )}
             >
               {item.title}
@@ -141,8 +153,14 @@ function LineNavEntry({
       </motion.a>
       {!isLast ? (
         <>
-          <span aria-hidden="true" className="block h-px w-(--line-nav-width) bg-foreground/20" />
-          <span aria-hidden="true" className="block h-px w-(--line-nav-width) bg-foreground/20" />
+          <span
+            aria-hidden="true"
+            className="block h-px w-(--line-nav-width) bg-foreground/20"
+          />
+          <span
+            aria-hidden="true"
+            className="block h-px w-(--line-nav-width) bg-foreground/20"
+          />
         </>
       ) : null}
     </>

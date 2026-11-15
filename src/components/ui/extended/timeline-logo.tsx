@@ -19,7 +19,7 @@ export function TimelineLogo({
 }: TimelineLogoProps) {
   const frameClass = cn(
     "size-10 shrink-0 rounded-md border bg-muted outline-1 outline-foreground/10",
-    className
+    className,
   );
 
   if (src) {
@@ -32,14 +32,17 @@ export function TimelineLogo({
         className={cn(
           frameClass,
           "p-px",
-          objectFit === "cover" ? "object-cover" : "object-contain"
+          objectFit === "cover" ? "object-cover" : "object-contain",
         )}
       />
     );
   }
 
   return (
-    <div className={cn("flex items-center justify-center", frameClass)} aria-hidden={!fallback}>
+    <div
+      className={cn("flex items-center justify-center", frameClass)}
+      aria-hidden={!fallback}
+    >
       {fallback}
     </div>
   );

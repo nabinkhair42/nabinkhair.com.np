@@ -15,7 +15,8 @@ export default function DeveloperOverview() {
   return (
     <div className="sr-only">
       <p>
-        {name} is a {designation}. {bio} Based in {location.city}, {location.country}.
+        {name} is a {designation}. {bio} Based in {location.city},{" "}
+        {location.country}.
       </p>
 
       <h2>Experience</h2>

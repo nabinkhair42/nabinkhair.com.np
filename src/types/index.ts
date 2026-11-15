@@ -51,7 +51,12 @@ export interface TechStack {
   name: string;
   icon: IconComponent;
 }
-export type BookmarkCategory = "tools" | "articles" | "engineering" | "design" | "products";
+export type BookmarkCategory =
+  | "tools"
+  | "articles"
+  | "engineering"
+  | "design"
+  | "products";
 
 export interface Bookmark {
   title: string;

@@ -13,7 +13,10 @@ const posts: Record<string, string> = fs.existsSync(contentDir)
       fs
         .readdirSync(contentDir)
         .filter((f) => f.endsWith(".mdx"))
-        .map((f) => [f.slice(0, -4), fs.readFileSync(path.join(contentDir, f), "utf8")])
+        .map((f) => [
+          f.slice(0, -4),
+          fs.readFileSync(path.join(contentDir, f), "utf8"),
+        ]),
     )
   : {};
 

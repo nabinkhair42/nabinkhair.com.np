@@ -27,7 +27,9 @@ const DeveloperIntro = () => {
             <h1 className="text-3xl font-medium tracking-tight text-balance leading-[1.1] md:text-4xl">
               {name}
             </h1>
-            <p className="text-sm leading-relaxed text-muted-foreground">{designation}</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {designation}
+            </p>
           </div>
 
           <p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground">

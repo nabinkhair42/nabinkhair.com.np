@@ -26,7 +26,7 @@ export function BlogCard({ post, priority, className }: BlogCardProps) {
         "transition-[box-shadow,border-color] duration-200 ease-out",
         "hover:border-foreground/20 hover:shadow-md",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        className
+        className,
       )}
     >
       <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border bg-background transition-[border-color] duration-200 ease-out group-hover:border-foreground/30">

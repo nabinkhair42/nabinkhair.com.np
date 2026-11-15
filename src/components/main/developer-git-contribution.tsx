@@ -14,7 +14,11 @@ import {
   ContributionGraphLegend,
   ContributionGraphTotalCount,
 } from "@/components/ui/extended/contribution-graph";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 const LEVEL_FILLS = [
@@ -38,9 +42,12 @@ const SKELETON_BLOCK_SIZE = 12;
 const SKELETON_BLOCK_GAP = 4;
 const SKELETON_LABEL_HEIGHT = 22;
 const SKELETON_GRAPH_WIDTH =
-  SKELETON_WEEKS * (SKELETON_BLOCK_SIZE + SKELETON_BLOCK_GAP) - SKELETON_BLOCK_GAP;
+  SKELETON_WEEKS * (SKELETON_BLOCK_SIZE + SKELETON_BLOCK_GAP) -
+  SKELETON_BLOCK_GAP;
 const SKELETON_GRAPH_HEIGHT =
-  SKELETON_LABEL_HEIGHT + 7 * (SKELETON_BLOCK_SIZE + SKELETON_BLOCK_GAP) - SKELETON_BLOCK_GAP;
+  SKELETON_LABEL_HEIGHT +
+  7 * (SKELETON_BLOCK_SIZE + SKELETON_BLOCK_GAP) -
+  SKELETON_BLOCK_GAP;
 
 const ContributionGraphSkeleton = () => (
   <ShellWrapper>
@@ -79,7 +86,14 @@ const ContributionGraphSkeleton = () => (
           </defs>
           <g className="fill-muted">
             {Array.from({ length: 12 }, (_, month) => (
-              <rect key={month} x={month * 70} y="2" width="20" height="10" rx="2" />
+              <rect
+                key={month}
+                x={month * 70}
+                y="2"
+                width="20"
+                height="10"
+                rx="2"
+              />
             ))}
           </g>
           <rect
@@ -109,7 +123,8 @@ const fetchContributions = async (): Promise<{
   total: number;
 }> => {
   const response = await fetch("/api/github-contributions");
-  if (!response.ok) throw new Error(`Failed to load contributions: ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Failed to load contributions: ${response.status}`);
   return response.json();
 };
 
@@ -185,7 +200,8 @@ const DeveloperGitContribution = () => {
                 }
               />
               <TooltipContent className="tabular-nums">
-                {activity.count} contributions on {format(parseISO(activity.date), "MMM d, yyyy")}
+                {activity.count} contributions on{" "}
+                {format(parseISO(activity.date), "MMM d, yyyy")}
               </TooltipContent>
             </Tooltip>
           )}
@@ -194,7 +210,12 @@ const DeveloperGitContribution = () => {
           <ContributionGraphTotalCount />
           <ContributionGraphLegend>
             {({ level }) => (
-              <div className={cn("h-3 w-3 rounded border", LEGEND_BG[level] ?? LEGEND_BG[0])} />
+              <div
+                className={cn(
+                  "h-3 w-3 rounded border",
+                  LEGEND_BG[level] ?? LEGEND_BG[0],
+                )}
+              />
             )}
           </ContributionGraphLegend>
         </ContributionGraphFooter>

@@ -3,7 +3,8 @@ import { DeveloperDetails } from "@/dev-constants/details";
 import { apiError, apiMethodNotAllowed } from "@/lib/api/errors";
 
 const GITHUB_GRAPHQL = "https://api.github.com/graphql";
-const USERNAME = DeveloperDetails.socialLinks.find((l) => l.name === "GitHub")?.handle ?? "";
+const USERNAME =
+  DeveloperDetails.socialLinks.find((l) => l.name === "GitHub")?.handle ?? "";
 
 type ContributionDay = {
   date: string;
@@ -46,7 +47,7 @@ export async function GET() {
       500,
       "misconfigured",
       "GITHUB_TOKEN is not configured on the server.",
-      "Set GITHUB_TOKEN in the deployment environment, then retry."
+      "Set GITHUB_TOKEN in the deployment environment, then retry.",
     );
   }
 
@@ -55,7 +56,7 @@ export async function GET() {
       500,
       "misconfigured",
       "GitHub username is not configured.",
-      "Check DeveloperDetails.socialLinks for a GitHub handle."
+      "Check DeveloperDetails.socialLinks for a GitHub handle.",
     );
   }
 
@@ -98,7 +99,7 @@ export async function GET() {
       502,
       "upstream_error",
       "Failed to reach the GitHub GraphQL API.",
-      "Retry shortly. If the problem persists, check GitHub status."
+      "Retry shortly. If the problem persists, check GitHub status.",
     );
   }
 
@@ -107,7 +108,7 @@ export async function GET() {
       502,
       "upstream_error",
       `GitHub API returned HTTP ${res.status}.`,
-      "Verify GITHUB_TOKEN scopes include public repository read access."
+      "Verify GITHUB_TOKEN scopes include public repository read access.",
     );
   }
 
@@ -118,17 +119,18 @@ export async function GET() {
       502,
       "upstream_error",
       json.errors[0]?.message ?? "GitHub GraphQL returned errors.",
-      "Confirm the configured GitHub username exists and the token is valid."
+      "Confirm the configured GitHub username exists and the token is valid.",
     );
   }
 
-  const weeks = json.data?.user?.contributionsCollection.contributionCalendar.weeks;
+  const weeks =
+    json.data?.user?.contributionsCollection.contributionCalendar.weeks;
   if (!weeks) {
     return apiError(
       502,
       "upstream_error",
       "GitHub contribution calendar was missing from the response.",
-      "Confirm the GitHub username in DeveloperDetails matches a real account."
+      "Confirm the GitHub username in DeveloperDetails matches a real account.",
     );
   }
 
@@ -152,7 +154,7 @@ export async function GET() {
       headers: {
         "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
       },
-    }
+    },
   );
 }
 

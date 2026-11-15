@@ -6,7 +6,11 @@ export const alt = "Blog post cover image";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Image({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
 
@@ -64,7 +68,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               maxWidth: "800px",
             }}
           >
-            {description.length > 120 ? `${description.slice(0, 120)}...` : description}
+            {description.length > 120
+              ? `${description.slice(0, 120)}...`
+              : description}
           </div>
         )}
       </div>
@@ -93,15 +99,21 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             {DeveloperDetails.initials}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "18px", fontWeight: 600, color: "#fafafa" }}>
+            <span
+              style={{ fontSize: "18px", fontWeight: 600, color: "#fafafa" }}
+            >
               {DeveloperDetails.name}
             </span>
-            <span style={{ fontSize: "14px", color: "#71717a" }}>nabinkhair.com.np</span>
+            <span style={{ fontSize: "14px", color: "#71717a" }}>
+              nabinkhair.com.np
+            </span>
           </div>
         </div>
-        {date && <div style={{ fontSize: "16px", color: "#71717a" }}>{date}</div>}
+        {date && (
+          <div style={{ fontSize: "16px", color: "#71717a" }}>{date}</div>
+        )}
       </div>
     </div>,
-    { ...size }
+    { ...size },
   );
 }

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { getMarkdownOrNotFound, getPageMarkdown } from "@/lib/agent/markdown-pages";
+import {
+  getMarkdownOrNotFound,
+  getPageMarkdown,
+} from "@/lib/agent/markdown-pages";
 import { getNotFoundMarkdown } from "@/lib/agent/not-found-markdown";
 import { getOpenApiDocument } from "@/lib/api/openapi";
 import {
@@ -16,17 +19,29 @@ describe("preferredType / Accept parsing", () => {
   });
 
   it("prefers text/markdown when listed first", () => {
-    assert.equal(preferredType("text/markdown, text/html, */*"), "text/markdown");
+    assert.equal(
+      preferredType("text/markdown, text/html, */*"),
+      "text/markdown",
+    );
     assert.equal(prefersMarkdown("text/markdown, text/html"), true);
   });
 
   it("honors q-values", () => {
-    assert.equal(preferredType("text/html;q=0.9, text/markdown;q=0.1"), "text/html");
-    assert.equal(preferredType("text/markdown;q=0.8, text/html;q=0.5"), "text/markdown");
+    assert.equal(
+      preferredType("text/html;q=0.9, text/markdown;q=0.1"),
+      "text/html",
+    );
+    assert.equal(
+      preferredType("text/markdown;q=0.8, text/html;q=0.5"),
+      "text/markdown",
+    );
   });
 
   it("returns null when every produced type is rejected", () => {
-    assert.equal(preferredType("text/html;q=0, text/markdown;q=0, application/pdf"), null);
+    assert.equal(
+      preferredType("text/html;q=0, text/markdown;q=0, application/pdf"),
+      null,
+    );
   });
 
   it("appends Accept to an existing Vary header", () => {

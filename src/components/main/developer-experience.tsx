@@ -15,7 +15,10 @@ const DeveloperExperience = () => {
   return (
     <ShellWrapper>
       <ExpandableSection>
-        <SectionHeader title="Experience" description="Roles and teams I've shipped with." />
+        <SectionHeader
+          title="Experience"
+          description="Roles and teams I've shipped with."
+        />
 
         <ExpandableSectionList className="gap-0 divide-y divide-border/60">
           {ExperienceData.map((experience, index) => (
@@ -25,7 +28,10 @@ const DeveloperExperience = () => {
               className="py-4 first:pt-1 last:pb-1"
             >
               <ExpandableSectionTrigger className="flex w-full items-start gap-3 text-left">
-                <TimelineLogo src={experience.logo} alt={`${experience.company} logo`} />
+                <TimelineLogo
+                  src={experience.logo}
+                  alt={`${experience.company} logo`}
+                />
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                     <h3 className="flex min-w-0 flex-wrap items-center gap-2 text-balance text-base font-medium leading-snug">
@@ -52,7 +58,11 @@ const DeveloperExperience = () => {
                 </ul>
                 <div className="flex flex-wrap gap-2">
                   {experience.skills?.map((skill) => (
-                    <StackBadge key={skill.name} name={skill.name} icon={skill.icon} />
+                    <StackBadge
+                      key={skill.name}
+                      name={skill.name}
+                      icon={skill.icon}
+                    />
                   ))}
                 </div>
               </ExpandableSectionContent>

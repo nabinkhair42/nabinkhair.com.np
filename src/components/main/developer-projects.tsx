@@ -24,12 +24,17 @@ const DeveloperProjects = () => {
   const [expanded, setExpanded] = useState(false);
   const hasMore = ProjectsData.length > INITIAL_VISIBLE;
   const visibleProjects =
-    expanded || !hasMore ? ProjectsData : ProjectsData.slice(0, INITIAL_VISIBLE);
+    expanded || !hasMore
+      ? ProjectsData
+      : ProjectsData.slice(0, INITIAL_VISIBLE);
 
   return (
     <ShellWrapper>
       <ExpandableSection>
-        <SectionHeader title="Work" description="Product-focused experiments and client work." />
+        <SectionHeader
+          title="Work"
+          description="Product-focused experiments and client work."
+        />
 
         <ExpandableSectionList className="gap-0 divide-y divide-border/60">
           {visibleProjects.map((project, index) => (
@@ -60,7 +65,11 @@ const DeveloperProjects = () => {
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
-                    <StackBadge key={tech.name} name={tech.name} icon={tech.icon} />
+                    <StackBadge
+                      key={tech.name}
+                      name={tech.name}
+                      icon={tech.icon}
+                    />
                   ))}
                 </div>
                 {(project.liveLink || project.repo) && (
@@ -106,7 +115,7 @@ const DeveloperProjects = () => {
               <ChevronDown
                 className={cn(
                   "size-3.5 transition-transform duration-200",
-                  expanded && "rotate-180"
+                  expanded && "rotate-180",
                 )}
                 aria-hidden
               />

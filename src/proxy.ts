@@ -2,7 +2,11 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { DeveloperDetails } from "@/dev-constants/details";
 import { getNotFoundMarkdown } from "@/lib/agent/not-found-markdown";
-import { appendVaryAccept, markdownHeaders, preferredType } from "@/lib/http/accept";
+import {
+  appendVaryAccept,
+  markdownHeaders,
+  preferredType,
+} from "@/lib/http/accept";
 
 const siteUrl = () => DeveloperDetails.portfolio.replace(/\/$/, "");
 
@@ -50,19 +54,23 @@ export function proxy(request: NextRequest) {
 
   if (chosen === "text/markdown") {
     const url = request.nextUrl.clone();
-    url.pathname = pathname === "/" ? "/api/markdown" : `/api/markdown${pathname}`;
+    url.pathname =
+      pathname === "/" ? "/api/markdown" : `/api/markdown${pathname}`;
     return withDiscoveryHeaders(NextResponse.rewrite(url));
   }
 
   if (chosen === null && acceptHeader) {
-    return new Response("Not Acceptable\n\nAvailable: text/html, text/markdown\n", {
-      status: 406,
-      headers: markdownHeaders({
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-store",
-        Link: discoveryLinkHeader(),
-      }),
-    });
+    return new Response(
+      "Not Acceptable\n\nAvailable: text/html, text/markdown\n",
+      {
+        status: 406,
+        headers: markdownHeaders({
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          Link: discoveryLinkHeader(),
+        }),
+      },
+    );
   }
 
   // Soft agent recovery for an explicit markdown 404 twin.

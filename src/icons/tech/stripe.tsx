@@ -1,7 +1,12 @@
 import type { SVGProps } from "react";
 
 const StripeIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+    viewBox="0 0 360 150"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <path
       fillRule="evenodd"
       clipRule="evenodd"

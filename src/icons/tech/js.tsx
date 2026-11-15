@@ -1,7 +1,12 @@
 import type { SVGProps } from "react";
 
 const JavascriptIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <g>
       <g>
         <path d="M100 0H0V100H100V0Z" fill="#F7DF1E" />

@@ -104,7 +104,8 @@
   * {
     @apply border-border outline-ring/50;
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--foreground) 35%, transparent) transparent;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 35%, transparent)
+      transparent;
   }
 
   *::-webkit-scrollbar {
@@ -134,7 +135,11 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--muted-foreground) 28%,
+      transparent
+    );
     color: var(--foreground);
   }
 
@@ -229,7 +234,11 @@
     width: 2px;
     height: 100%;
     content: "";
-    background-color: color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+    background-color: color-mix(
+      in oklch,
+      var(--muted-foreground) 50%,
+      transparent
+    );
   }
 
   [data-highlighted-chars] {

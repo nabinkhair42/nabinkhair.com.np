@@ -33,14 +33,15 @@ export function parseAccept(header: string): AcceptEntry[] {
 
 function matches(entry: AcceptEntry, candidate: string): boolean {
   if (entry.type === "*/*") return true;
-  if (entry.type.endsWith("/*")) return candidate.startsWith(entry.type.slice(0, -1));
+  if (entry.type.endsWith("/*"))
+    return candidate.startsWith(entry.type.slice(0, -1));
   return entry.type === candidate;
 }
 
 /** Pick the preferred type from `produces`, or null when every candidate is rejected. */
 export function preferredType(
   header: string | null,
-  produces: readonly string[] = HTML_MARKDOWN_TYPES
+  produces: readonly string[] = HTML_MARKDOWN_TYPES,
 ): string | null {
   if (!header) return produces[0] ?? null;
   const entries = parseAccept(header);
@@ -69,7 +70,10 @@ export function preferredType(
 
     if (matched === null || matched.q <= 0) continue;
 
-    if (matched.q > bestQ || (matched.q === bestQ && matchedPosition < bestPosition)) {
+    if (
+      matched.q > bestQ ||
+      (matched.q === bestQ && matchedPosition < bestPosition)
+    ) {
       bestQ = matched.q;
       bestPosition = matchedPosition;
       bestType = candidate;
@@ -113,7 +117,10 @@ export function markdownHeaders(extra?: HeadersInit): Headers {
   }
   appendVaryAccept(headers);
   if (!headers.has("Cache-Control")) {
-    headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=86400");
+    headers.set(
+      "Cache-Control",
+      "public, s-maxage=60, stale-while-revalidate=86400",
+    );
   }
   return headers;
 }

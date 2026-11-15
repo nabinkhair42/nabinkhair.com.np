@@ -1,7 +1,12 @@
 import type { SVGProps } from "react";
 
 const DrizzleOrmIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+    viewBox="0 0 160 160"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <rect
       width="9.631"
       height="40.852"

@@ -5,7 +5,12 @@ import { type MouseEvent, useEffect, useMemo, useState } from "react";
 import { LineNav, type LineNavItem } from "@/components/ui/extended/line-nav";
 
 function slugify(text: string): string {
-  return text.trim().replace(/\s+/g, "-").replace(/'/g, "").replace(/\?/g, "").toLowerCase();
+  return text
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/'/g, "")
+    .replace(/\?/g, "")
+    .toLowerCase();
 }
 
 type Heading = { text: string; slug: string };
@@ -47,7 +52,10 @@ function useActiveHeading(slugs: string[]) {
     if (elements.length === 0) return;
 
     const update = () => {
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      ) {
         setActive(elements[elements.length - 1].id);
         return;
       }
@@ -58,7 +66,10 @@ function useActiveHeading(slugs: string[]) {
         else break;
       }
       setActive(
-        next ?? elements.find((element) => element.getBoundingClientRect().bottom > 0)?.id ?? null
+        next ??
+          elements.find((element) => element.getBoundingClientRect().bottom > 0)
+            ?.id ??
+          null,
       );
     };
 
@@ -93,9 +104,12 @@ export const TableOfContents = ({ content }: TableOfContentsProps) => {
     () =>
       sections.flatMap((section) => [
         { title: section.text, href: `#${section.slug}` },
-        ...section.children.map((child) => ({ title: child.text, href: `#${child.slug}` })),
+        ...section.children.map((child) => ({
+          title: child.text,
+          href: `#${child.slug}`,
+        })),
       ]),
-    [sections]
+    [sections],
   );
   const slugs = useMemo(() => items.map((item) => item.href.slice(1)), [items]);
   const activeSlug = useActiveHeading(slugs);
@@ -103,12 +117,18 @@ export const TableOfContents = ({ content }: TableOfContentsProps) => {
 
   if (items.length < 2) return null;
 
-  const handleSelect = (item: LineNavItem, event: MouseEvent<HTMLAnchorElement>) => {
+  const handleSelect = (
+    item: LineNavItem,
+    event: MouseEvent<HTMLAnchorElement>,
+  ) => {
     event.preventDefault();
     const id = item.href.slice(1);
     const element = document.getElementById(id);
     if (!element) return;
-    element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    element.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
     window.history.replaceState(null, "", `#${id}`);
   };
 

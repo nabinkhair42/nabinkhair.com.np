@@ -27,7 +27,9 @@ export const generateSitemap = (): MetadataRoute.Sitemap => {
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: post.frontmatter.date ? new Date(post.frontmatter.date) : undefined,
+    lastModified: post.frontmatter.date
+      ? new Date(post.frontmatter.date)
+      : undefined,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

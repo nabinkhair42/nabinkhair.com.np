@@ -1,25 +1,41 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { apiError, apiMethodNotAllowed, apiNotFound, buildApiError } from "@/lib/api/errors";
+import {
+  apiError,
+  apiMethodNotAllowed,
+  apiNotFound,
+  buildApiError,
+} from "@/lib/api/errors";
 
 describe("api error helpers", () => {
   it("builds structured error payloads", () => {
-    assert.deepEqual(buildApiError(500, "misconfigured", "Missing token", "Set GITHUB_TOKEN."), {
-      status: 500,
-      body: {
-        error: {
-          code: "misconfigured",
-          message: "Missing token",
-          hint: "Set GITHUB_TOKEN.",
+    assert.deepEqual(
+      buildApiError(500, "misconfigured", "Missing token", "Set GITHUB_TOKEN."),
+      {
+        status: 500,
+        body: {
+          error: {
+            code: "misconfigured",
+            message: "Missing token",
+            hint: "Set GITHUB_TOKEN.",
+          },
         },
       },
-    });
+    );
   });
 
   it("returns JSON Response bodies", async () => {
-    const response = apiError(500, "misconfigured", "Missing token", "Set GITHUB_TOKEN.");
+    const response = apiError(
+      500,
+      "misconfigured",
+      "Missing token",
+      "Set GITHUB_TOKEN.",
+    );
     assert.equal(response.status, 500);
-    assert.equal(response.headers.get("Content-Type"), "application/json; charset=utf-8");
+    assert.equal(
+      response.headers.get("Content-Type"),
+      "application/json; charset=utf-8",
+    );
     assert.deepEqual(await response.json(), {
       error: {
         code: "misconfigured",

@@ -14,12 +14,18 @@ const Icons = {
   ),
   ts: (props: IconProps) => (
     <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path fill="currentColor" d="M3 3h18v18H3V3zm10.5 13.5v1.5h-3v-1.5h3zm0-3v1.5h-3V9h3v4.5z" />
+      <path
+        fill="currentColor"
+        d="M3 3h18v18H3V3zm10.5 13.5v1.5h-3v-1.5h3zm0-3v1.5h-3V9h3v4.5z"
+      />
     </svg>
   ),
   bash: (props: IconProps) => (
     <svg viewBox="0 0 24 24" aria-hidden {...props}>
-      <path fill="currentColor" d="M4 4h16v16H4V4zm2 4 3 3-3 3v-2l1-1-1-1V8zm5 6h6v2H11v-2z" />
+      <path
+        fill="currentColor"
+        d="M4 4h16v16H4V4zm2 4 3 3-3 3v-2l1-1-1-1V8zm5 6h6v2H11v-2z"
+      />
     </svg>
   ),
 };

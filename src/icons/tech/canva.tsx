@@ -1,7 +1,12 @@
 import type { SVGProps } from "react";
 
 const CanvaIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
     <path
       fill="#7D2AE7"
       d="M50 100c27.614 0 50-22.387 50-50 0-27.615-22.386-50-50-50S0 22.384 0 50c0 27.613 22.386 50 50 50"
