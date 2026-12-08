@@ -57,8 +57,8 @@ jobs:
           SSH_OPTS="-i ~/.ssh/id_deploy -o IdentitiesOnly=yes"
           ssh $SSH_OPTS "$TARGET" "mkdir -p /opt/apps/$APP"
           scp $SSH_OPTS ./deploy/compose.yml "$TARGET:/opt/apps/$APP/compose.yml"
-          # The registry token goes over stdin into a throwaway DOCKER_CONFIG, so it never
-          # appears in the remote command line and is not left on the VM.
+          # The registry token goes in over stdin and into a temporary DOCKER_CONFIG, so it never
+          # shows in the remote command line or stays on the VM.
           ssh $SSH_OPTS "$TARGET" "
             set -e
             export DOCKER_CONFIG=\$(mktemp -d)

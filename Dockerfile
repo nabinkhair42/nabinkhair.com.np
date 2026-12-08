@@ -12,7 +12,6 @@ FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
-# GITHUB_TOKEN is only needed if the contribution graph is prerendered at build time.
 RUN --mount=type=secret,id=GITHUB_TOKEN,env=GITHUB_TOKEN \
     node_modules/.bin/next build
 
